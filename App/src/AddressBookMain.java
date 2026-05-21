@@ -1,26 +1,51 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
+class Contact {
+
+    String firstName;
+    String lastName;
+
+    public Contact(String firstName, String lastName) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+    }
+
+    public void display() {
+        System.out.println(firstName + " " + lastName);
+    }
+}
+
 public class AddressBookMain {
 
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
 
-        ArrayList<String> contacts = new ArrayList<>();
+        ArrayList<Contact> addressBook = new ArrayList<>();
 
-        contacts.add("John");
-        contacts.add("David");
+        char choice;
 
-        System.out.println("Enter Name to Delete:");
-        String name = scanner.nextLine();
+        do {
 
-        if (contacts.remove(name)) {
-            System.out.println("Contact Deleted");
-        } else {
-            System.out.println("Contact Not Found");
+            System.out.println("Enter First Name:");
+            String firstName = scanner.nextLine();
+
+            System.out.println("Enter Last Name:");
+            String lastName = scanner.nextLine();
+
+            Contact contact = new Contact(firstName, lastName);
+
+            addressBook.add(contact);
+
+            System.out.println("Add More Contacts? (y/n)");
+            choice = scanner.next().charAt(0);
+            scanner.nextLine();
+
+        } while (choice == 'y');
+
+        for (Contact contact : addressBook) {
+            contact.display();
         }
-
-        System.out.println(contacts);
     }
 }

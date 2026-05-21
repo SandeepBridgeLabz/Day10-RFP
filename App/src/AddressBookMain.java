@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 
 class Contact {
@@ -26,48 +27,35 @@ class Contact {
     }
 
     public void displayContact() {
-        System.out.println("Name : " + firstName + " " + lastName);
-        System.out.println("Address : " + address);
-        System.out.println("City : " + city);
-        System.out.println("State : " + state);
-        System.out.println("Zip : " + zip);
-        System.out.println("Phone Number : " + phoneNumber);
-        System.out.println("Email : " + email);
+        System.out.println(firstName + " " + lastName);
     }
 }
+
 public class AddressBookMain {
 
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("Enter First Name:");
-        String firstName = scanner.nextLine();
+        ArrayList<Contact> contacts = new ArrayList<>();
 
-        System.out.println("Enter Last Name:");
-        String lastName = scanner.nextLine();
+        contacts.add(new Contact("John", "Doe", "Street 1",
+                "Chennai", "TN", "600001",
+                "9876543210", "john@gmail.com"));
 
-        System.out.println("Enter Address:");
-        String address = scanner.nextLine();
+        System.out.println("Enter First Name to Edit:");
+        String name = scanner.nextLine();
 
-        System.out.println("Enter City:");
-        String city = scanner.nextLine();
+        for (Contact contact : contacts) {
 
-        System.out.println("Enter State:");
-        String state = scanner.nextLine();
+            if (contact.firstName.equals(name)) {
 
-        System.out.println("Enter Zip:");
-        String zip = scanner.nextLine();
+                System.out.println("Enter New City:");
+                contact.city = scanner.nextLine();
 
-        System.out.println("Enter Phone Number:");
-        String phoneNumber = scanner.nextLine();
-
-        System.out.println("Enter Email:");
-        String email = scanner.nextLine();
-
-        Contact contact = new Contact(firstName, lastName, address,
-                city, state, zip, phoneNumber, email);
-
-        contact.displayContact();
+                System.out.println("Contact Updated");
+                contact.displayContact();
+            }
+        }
     }
 }

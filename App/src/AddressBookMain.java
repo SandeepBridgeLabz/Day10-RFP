@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Scanner;
 
 class Contact {
@@ -16,36 +17,52 @@ class Contact {
     }
 }
 
+class AddressBook {
+
+    ArrayList<Contact> contacts = new ArrayList<>();
+
+    public void addContact(Contact contact) {
+        contacts.add(contact);
+    }
+
+    public void displayContacts() {
+
+        for (Contact contact : contacts) {
+            contact.display();
+        }
+    }
+}
+
 public class AddressBookMain {
 
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
 
-        ArrayList<Contact> addressBook = new ArrayList<>();
+        HashMap<String, AddressBook> addressBookMap = new HashMap<>();
 
-        char choice;
+        System.out.println("Enter Address Book Name:");
+        String bookName = scanner.nextLine();
 
-        do {
+        AddressBook addressBook = new AddressBook();
 
-            System.out.println("Enter First Name:");
-            String firstName = scanner.nextLine();
+        System.out.println("Enter First Name:");
+        String firstName = scanner.nextLine();
 
-            System.out.println("Enter Last Name:");
-            String lastName = scanner.nextLine();
+        System.out.println("Enter Last Name:");
+        String lastName = scanner.nextLine();
 
-            Contact contact = new Contact(firstName, lastName);
+        Contact contact = new Contact(firstName, lastName);
 
-            addressBook.add(contact);
+        addressBook.addContact(contact);
 
-            System.out.println("Add More Contacts? (y/n)");
-            choice = scanner.next().charAt(0);
-            scanner.nextLine();
+        addressBookMap.put(bookName, addressBook);
 
-        } while (choice == 'y');
+        for (String name : addressBookMap.keySet()) {
 
-        for (Contact contact : addressBook) {
-            contact.display();
+            System.out.println("Address Book : " + name);
+
+            addressBookMap.get(name).displayContacts();
         }
     }
 }
